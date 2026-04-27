@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Agentic Developer Portal – UX Wireframes</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; background: #f5f5f5; color: #333; padding: 40px; }
+  h1 { text-align: center; margin-bottom: 8px; font-size: 1.6rem; }
+  .subtitle { text-align: center; color: #666; margin-bottom: 40px; }
+  .wireframe { background: #fff; border: 2px solid #ccc; border-radius: 12px; margin: 0 auto 48px; max-width: 960px; overflow: hidden; }
+  .wf-title { background: #eee; padding: 12px 20px; font-weight: 600; font-size: 0.9rem; border-bottom: 2px solid #ccc; color: #555; }
+
+  /* Screen 1: Repo List */
+  .screen1 { display: flex; height: 420px; }
+  .s1-sidebar { width: 280px; border-right: 2px dashed #ccc; padding: 16px; }
+  .s1-main { flex: 1; display: flex; align-items: center; justify-content: center; color: #aaa; font-size: 1.1rem; }
+  .wf-search { width: 100%; padding: 8px; border: 1.5px solid #bbb; border-radius: 6px; margin-bottom: 10px; font-size: 0.8rem; background: #fafafa; }
+  .wf-filters { display: flex; gap: 4px; margin-bottom: 12px; flex-wrap: wrap; }
+  .wf-filter { padding: 3px 10px; border: 1.5px solid #bbb; border-radius: 14px; font-size: 0.7rem; color: #666; }
+  .wf-filter.active { background: #4a9eff; color: #fff; border-color: #4a9eff; }
+  .wf-repo { padding: 10px; border: 1.5px solid #ccc; border-radius: 6px; margin-bottom: 6px; cursor: default; }
+  .wf-repo.selected { border-color: #4a9eff; background: #e8f2ff; }
+  .wf-repo-name { font-weight: 600; font-size: 0.85rem; }
+  .wf-repo-desc { font-size: 0.7rem; color: #888; margin-top: 2px; }
+  .wf-repo-meta { font-size: 0.65rem; color: #aaa; margin-top: 4px; display: flex; gap: 8px; }
+
+  /* Screen 2: Repo Overview + Tasks */
+  .screen2 { display: flex; height: 480px; }
+  .s2-sidebar { width: 280px; border-right: 2px dashed #ccc; padding: 16px; overflow: hidden; }
+  .s2-main { flex: 1; padding: 20px; }
+  .s2-header { display: flex; align-items: center; gap: 10px; margin-bottom: 12px; }
+  .s2-header h3 { font-size: 1.2rem; }
+  .wf-badge { font-size: 0.65rem; padding: 2px 8px; border: 1px solid #4a9eff; border-radius: 12px; color: #4a9eff; }
+  .wf-insights { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 16px 0; }
+  .wf-insight { border: 1.5px solid #ccc; border-radius: 6px; padding: 10px; }
+  .wf-insight-label { font-size: 0.65rem; color: #888; }
+  .wf-insight-val { font-size: 1rem; font-weight: 600; margin-top: 2px; }
+  .wf-tasks-title { font-size: 0.85rem; font-weight: 600; margin: 16px 0 8px; }
+  .wf-tasks { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+  .wf-task { padding: 10px; border: 1.5px solid #ccc; border-radius: 6px; text-align: center; font-size: 0.8rem; }
+  .wf-task-icon { font-size: 1.2rem; display: block; margin-bottom: 4px; }
+
+  /* Screen 3: Agent Running */
+  .screen3 { display: flex; height: 520px; }
+  .s3-sidebar { width: 280px; border-right: 2px dashed #ccc; padding: 16px; overflow: hidden; }
+  .s3-main { flex: 1; padding: 20px; overflow: hidden; }
+  .wf-agent { border: 1.5px solid #ccc; border-radius: 8px; padding: 14px; margin-top: 16px; }
+  .wf-agent-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
+  .wf-agent-header span { font-weight: 600; font-size: 0.85rem; }
+  .wf-status { font-size: 0.7rem; padding: 3px 10px; border-radius: 12px; font-weight: 600; }
+  .wf-status.running { background: #e0f0ff; color: #2a7fff; }
+  .wf-status.success { background: #e0ffe0; color: #2a8f2a; }
+  .wf-status.failure { background: #ffe0e0; color: #d33; }
+  .wf-logs { background: #f8f8f8; border: 1px solid #ddd; border-radius: 6px; padding: 10px; font-family: monospace; font-size: 0.75rem; line-height: 1.8; }
+  .wf-log-line { display: flex; gap: 8px; }
+  .wf-log-ts { color: #aaa; }
+  .wf-log-cursor { color: #f0a020; animation: blink 1s infinite; }
+  @keyframes blink { 0%,100% { opacity: 1; } 50% { opacity: 0.3; } }
+  .wf-actions { display: flex; gap: 8px; margin-top: 10px; }
+  .wf-btn { padding: 6px 14px; border: 1.5px solid #ccc; border-radius: 6px; font-size: 0.75rem; background: #fff; }
+
+  /* Screen 4: Modal */
+  .screen4 { position: relative; height: 480px; }
+  .s4-bg { display: flex; height: 100%; opacity: 0.3; }
+  .s4-modal-overlay { position: absolute; inset: 0; background: rgba(0,0,0,0.15); display: flex; align-items: center; justify-content: center; }
+  .s4-modal { background: #fff; border: 2px solid #ccc; border-radius: 10px; width: 420px; }
+  .s4-modal-header { display: flex; justify-content: space-between; padding: 14px 16px; border-bottom: 1.5px solid #ccc; font-weight: 600; font-size: 0.9rem; }
+  .s4-modal-body { padding: 16px; font-size: 0.8rem; }
+  .s4-modal-body p { margin-bottom: 6px; }
+
+  /* Flow arrow */
+  .flow { text-align: center; margin: 24px 0; font-size: 1.5rem; color: #bbb; }
+
+  .annotation { font-size: 0.75rem; color: #999; text-align: center; padding: 8px; border-top: 1px dashed #ddd; }
+</style>
+</head>
+<body>
+
+<h1>Agentic Developer Portal – UX Wireframes</h1>
+<p class="subtitle">Low-to-mid fidelity wireframes showing the end-to-end developer workflow</p>
+
+<!-- Screen 1: Repository Selection -->
+<div class="wireframe">
+  <div class="wf-title">Screen 1 — Repository Selection</div>
+  <div class="screen1">
+    <div class="s1-sidebar">
+      <div style="font-weight:600;font-size:0.85rem;margin-bottom:10px;">Repositories</div>
+      <div class="wf-search" style="color:#aaa;">🔍 Search repos...</div>
+      <div class="wf-filters">
+        <span class="wf-filter active">All</span>
+        <span class="wf-filter">TypeScript</span>
+        <span class="wf-filter">Python</span>
+        <span class="wf-filter">Go</span>
+      </div>
+      <div class="wf-repo">
+        <div class="wf-repo-name">frontend-app</div>
+        <div class="wf-repo-desc">React dashboard for analytics</div>
+        <div class="wf-repo-meta"><span>TypeScript</span><span>⭐ 142</span></div>
+      </div>
+      <div class="wf-repo">
+        <div class="wf-repo-name">auth-service</div>
+        <div class="wf-repo-desc">OAuth2 authentication microservice</div>
+        <div class="wf-repo-meta"><span>Go</span><span>⭐ 89</span></div>
+      </div>
+      <div class="wf-repo" style="opacity:0.5;">
+        <div class="wf-repo-name">data-pipeline</div>
+        <div class="wf-repo-desc">ETL pipeline for event processing</div>
+        <div class="wf-repo-meta"><span>Python</span><span>⭐ 56</span></div>
+      </div>
+    </div>
+    <div class="s1-main">← Select a repository to get started</div>
+  </div>
+  <div class="annotation">User lands here. Sidebar shows searchable, filterable repo list. Main area prompts selection.</div>
+</div>
+
+<div class="flow">▼</div>
+
+<!-- Screen 2: Repo Overview + Agent Tasks -->
+<div class="wireframe">
+  <div class="wf-title">Screen 2 — Repository Overview + Agent Tasks</div>
+  <div class="screen2">
+    <div class="s2-sidebar">
+      <div style="font-weight:600;font-size:0.85rem;margin-bottom:10px;">Repositories</div>
+      <div class="wf-search" style="color:#aaa;">🔍 Search repos...</div>
+      <div class="wf-repo selected">
+        <div class="wf-repo-name">frontend-app</div>
+        <div class="wf-repo-desc">React dashboard for analytics</div>
+      </div>
+      <div class="wf-repo">
+        <div class="wf-repo-name">auth-service</div>
+        <div class="wf-repo-desc">OAuth2 authentication</div>
+      </div>
+    </div>
+    <div class="s2-main">
+      <div class="s2-header">
+        <h3>frontend-app</h3>
+        <span class="wf-badge">public</span>
+      </div>
+      <p style="font-size:0.8rem;color:#666;">React dashboard for analytics</p>
+      <div class="wf-insights">
+        <div class="wf-insight"><div class="wf-insight-label">Language</div><div class="wf-insight-val">TypeScript</div></div>
+        <div class="wf-insight"><div class="wf-insight-label">Branch</div><div class="wf-insight-val">main</div></div>
+        <div class="wf-insight"><div class="wf-insight-label">Stars</div><div class="wf-insight-val">142</div></div>
+        <div class="wf-insight"><div class="wf-insight-label">Open Issues</div><div class="wf-insight-val">8</div></div>
+        <div class="wf-insight"><div class="wf-insight-label">Last Updated</div><div class="wf-insight-val">Apr 25</div></div>
+      </div>
+      <div class="wf-tasks-title">Run Agent Task</div>
+      <div class="wf-tasks">
+        <div class="wf-task"><span class="wf-task-icon">🔀</span>Create PR</div>
+        <div class="wf-task"><span class="wf-task-icon">🔧</span>Refactor</div>
+        <div class="wf-task"><span class="wf-task-icon">⬆️</span>Upgrade Deps</div>
+        <div class="wf-task"><span class="wf-task-icon">🧪</span>Run Tests</div>
+        <div class="wf-task"><span class="wf-task-icon">🛡️</span>Security Scan</div>
+        <div class="wf-task"><span class="wf-task-icon">📦</span>View Deps</div>
+      </div>
+    </div>
+  </div>
+  <div class="annotation">After selecting a repo, user sees metadata insights and available AI agent tasks.</div>
+</div>
+
+<div class="flow">▼</div>
+
+<!-- Screen 3: Agent Running -->
+<div class="wireframe">
+  <div class="wf-title">Screen 3 — Agent Execution (Real-time Streaming)</div>
+  <div class="screen3">
+    <div class="s3-sidebar">
+      <div style="font-weight:600;font-size:0.85rem;margin-bottom:10px;">Repositories</div>
+      <div class="wf-repo selected">
+        <div class="wf-repo-name">frontend-app</div>
+        <div class="wf-repo-desc">React dashboard</div>
+      </div>
+      <div class="wf-repo">
+        <div class="wf-repo-name">auth-service</div>
+      </div>
+    </div>
+    <div class="s3-main">
+      <div class="s2-header">
+        <h3>frontend-app</h3>
+        <span class="wf-badge">public</span>
+      </div>
+      <div class="wf-tasks" style="grid-template-columns:repeat(3,1fr);opacity:0.5;">
+        <div class="wf-task"><span class="wf-task-icon">🔀</span>Create PR</div>
+        <div class="wf-task"><span class="wf-task-icon">🔧</span>Refactor</div>
+        <div class="wf-task"><span class="wf-task-icon">⬆️</span>Upgrade</div>
+      </div>
+      <div class="wf-agent">
+        <div class="wf-agent-header">
+          <span>Agent: Upgrade Deps</span>
+          <span class="wf-status running">RUNNING</span>
+        </div>
+        <div class="wf-logs">
+          <div class="wf-log-line"><span class="wf-log-ts">09:41:02</span> Reading package manifest...</div>
+          <div class="wf-log-line"><span class="wf-log-ts">09:41:03</span> Checking for outdated dependencies...</div>
+          <div class="wf-log-line"><span class="wf-log-ts">09:41:04</span> Found 5 upgradable packages.</div>
+          <div class="wf-log-line wf-log-cursor">⏳ Processing...</div>
+        </div>
+        <div class="wf-actions">
+          <div class="wf-btn">📋 Details</div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="annotation">Agent streams logs in real time. Status badge updates: pending → running → success/failure. Tasks disabled while running.</div>
+</div>
+
+<div class="flow">▼</div>
+
+<!-- Screen 4: Completion + Details Modal -->
+<div class="wireframe">
+  <div class="wf-title">Screen 4 — Completion + Details Modal</div>
+  <div class="screen4">
+    <div class="s4-bg">
+      <div style="width:280px;border-right:2px dashed #ccc;padding:16px;">
+        <div class="wf-repo selected"><div class="wf-repo-name">frontend-app</div></div>
+      </div>
+      <div style="flex:1;padding:20px;">
+        <div class="wf-agent">
+          <div class="wf-agent-header">
+            <span>Agent: Upgrade Deps</span>
+            <span class="wf-status success">SUCCESS</span>
+          </div>
+          <div class="wf-actions">
+            <div class="wf-btn">🔄 Retry</div>
+            <div class="wf-btn">📋 Details</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="s4-modal-overlay">
+      <div class="s4-modal">
+        <div class="s4-modal-header">
+          <span>Execution Details</span>
+          <span style="cursor:pointer;">✕</span>
+        </div>
+        <div class="s4-modal-body">
+          <p><strong>Task:</strong> Upgrade Deps</p>
+          <p><strong>Status:</strong> Success</p>
+          <p><strong>Started:</strong> Apr 27, 2026 09:41:00 AM</p>
+          <p><strong>Log entries:</strong> 5</p>
+          <div class="wf-logs" style="margin-top:10px;">
+            <div class="wf-log-line"><span class="wf-log-ts">09:41:02</span> Reading package manifest...</div>
+            <div class="wf-log-line"><span class="wf-log-ts">09:41:05</span> All dependencies upgraded.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="annotation">On completion, Retry button appears. Details modal shows full execution summary and logs.</div>
+</div>
+
+</body>
+</html>
